@@ -34,6 +34,8 @@
 
 ---
 
+## Release Flow Scenario
+
 ## 1. New Feature Workflow
 
 ### Branching Flow
@@ -53,6 +55,9 @@ gitGraph
     merge feat/1
     merge feat/2
 ```
+
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/1a287de7-b219-4282-9676-04caeb9b955f" />
+
 
 ```bash
 

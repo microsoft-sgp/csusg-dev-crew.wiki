@@ -63,11 +63,12 @@ gitGraph
 
 <br />
 
+### Developer Pseudo Flow 
+
 <img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/1a287de7-b219-4282-9676-04caeb9b955f" />
 
 <br />
 
-### Developer Pseudo Flow 
 ```bash
 
 # 1. Start on main and ensure it is up to date
@@ -189,11 +190,11 @@ gitGraph
 
 <br />
 
+### Developer Pseudo Flow
+
 <img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/15ce4050-c3bc-42af-b623-b4f43f6d2bc7" />
 
 <br />
-
-### Developer Pseudo Flow
 
 ```bash
 
@@ -262,20 +263,20 @@ If a bug is found during Pre-Production testing, follow the exact same UAT Bug F
 ### Branching Flow
 
 Reuses existing `release/v1.4` branch $\rightarrow$ Generates immutable Production `Tag prod-v1.4.0`
-
-### Developer Pseudo Flow:
 		
 ```mermaid
 		
- gitGraph
-  commit id: "A (main)"
-  branch release/1.4
-  checkout release/1.4
-  commit id: "A"
+gitGraph
+    commit id: "A (main)"
+    branch release/1.4
+    checkout release/1.4
+    commit id: "A" tag: "prod-v1.4"
 		
 ```
 
 <br />
+
+### Developer Pseudo Flow:
 
 <img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/160921d8-bee8-431a-ab67-fbeedd7351e5" />
 

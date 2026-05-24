@@ -153,10 +153,6 @@ git push -u origin release/v1.4
 
 <br />
 
-<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/15ce4050-c3bc-42af-b623-b4f43f6d2bc7" />
-
-<br />
-
 ```mermaid
 
 gitGraph
@@ -190,6 +186,12 @@ gitGraph
     commit id:"[UAT] validate fix"
 
 ```
+
+<br />
+
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/15ce4050-c3bc-42af-b623-b4f43f6d2bc7" />
+
+<br />
 
 ### Developer Pseudo Flow
 

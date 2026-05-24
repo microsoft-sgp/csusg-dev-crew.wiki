@@ -134,7 +134,7 @@ git push -u origin release/v1.4
 
 <b>Release Thursday - Every Thursday at 2:00 PM. <b/>
 
-### How Execution Handled:
+### How
   1. The DevOps Lead broadcasts a main branch freeze to the team.
   2. `main` remains frozen (verbally/chat announced, 1–2 hours maximum). No feature branch PR merges are permitted during this window.
   3. Cut the new release/v1.4 branch directly from the frozen main baseline.
@@ -231,7 +231,60 @@ git push origin release/v1.4
 
 ## 4. User Feedbacks for UAT, Pre-Production and Production
 
-### Note
+### Notes
 
 non-critical UAT bugs, feedbacks from UAT, Pre-Production and Production can record as backlog items and let sprint planning decide when to work on feedbacks
 
+
+<br />
+
+## 5. Pre-Production Release Workflow
+
+### Branching Flow
+
+Reuses same existing release/v1.4 branch
+
+### How
+
+1. Stakeholders/Customers conduct formal code reviews for all unique commits accumulated within the release/v1.4 branch.
+
+2. Dev Crew manually triggers the approval step in <b>RBUPP Pipeline <b/> stage to promote the code safely into the Pre-Production environment.
+
+### Notes
+
+If a bug is found during Pre-Production testing, follow the exact same UAT Bug Fix cherry-pick procedure outlined in Section 3, followed by a manual approval step to redeploy to Pre-Production
+
+## 6. Production Release Workflow
+
+### Branching Flow
+
+Reuses existing `release/v1.4` branch $\rightarrow$ Generates immutable Production `Tag prod-v1.4.0`
+
+### Developer Pseudo Flow:
+		
+```mermaid
+		
+ gitGraph
+  commit id: "A (main)"
+  branch release/1.4
+  checkout release/1.4
+  commit id: "A"
+		
+```
+
+<br />
+
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/160921d8-bee8-431a-ab67-fbeedd7351e5" />
+
+<br />
+
+### How
+
+1. The customer reviews the Pre-Prod state and officially declares that release/v1.4 is ready for Production deployment.
+2. The customer reviews and provides the manual "Approve" signature within the production stage of the RBUPP Pipeline.
+3. The pipeline proceeds with the deployment to Production.
+4. Automated Tagging: Upon a verified, successful deployment, the RBUPP Pipeline automatically creates and pushes the immutable production release tag (prod-v1.4.0).
+
+### Notes
+
+* The pipeline must only generate the Git tag after the production deployment is entirely successful.

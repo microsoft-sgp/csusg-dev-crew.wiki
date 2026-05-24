@@ -256,7 +256,7 @@ Reuses same existing release/v1.4 branch
 
 1. Stakeholders/Customers conduct formal code reviews for all unique commits accumulated within the release/v1.4 branch.
 
-2. Dev Crew manually triggers the approval step in <b>RBUPP Pipeline <b/> stage to promote the code safely into the Pre-Production environment.
+2. Dev Crew manually triggers `Approval` step in <b>RBUPP Pipeline <b/> stage to promote the code safely into the Pre-Production environment.
 
 ### Notes
 

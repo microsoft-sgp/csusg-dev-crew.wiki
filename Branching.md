@@ -43,6 +43,7 @@
 ## 1. New Feature Workflow
 
 ### Branching Flow
+
 `main` $\rightarrow$ Create `feat/1` $\rightarrow$ Merge `feat/1` into `main` $\rightarrow$ Delete `feat/1`
 
 
@@ -63,6 +64,7 @@ gitGraph
 <img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/1a287de7-b219-4282-9676-04caeb9b955f" />
 
 
+### Developer Pseudo Flow 
 ```bash
 
 # 1. Start on main and ensure it is up to date
@@ -84,7 +86,8 @@ git branch -d feat/1              # Delete locally
 git push origin --delete feat/1   # Delete from remote repository
 ```
 
-Engineering Notes:
+### Notes
+
 * Each backlog item must strictly meet the DoD before merging.
 * Pull Requests (PRs) should always reference their corresponding issue number (Base: main ← Compare: feat/1).
 * The MBS Pipeline automatically triggers a continuous deployment to SIT on every push to main to catch integration or build failures early.
@@ -145,6 +148,9 @@ git push -u origin release/v1.4
 ### Branching Flow
 
 `main` $\rightarrow$ Create `bugfix/1` $\rightarrow$ Merge to `main` $\rightarrow$ `Cherry-pick commit hash` $\rightarrow$ Apply to `release/v1.4`
+
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/15ce4050-c3bc-42af-b623-b4f43f6d2bc7" />
+
 
 ```mermaid
 
@@ -212,3 +218,13 @@ git push origin release/v1.4
 # 8. Verify and sign off on the bug fix inside the UAT environment
 
 ```
+
+<br />
+<br />
+
+## 4. User Feedbacks for UAT, Pre-Production and Production
+
+### Note
+
+non-critical UAT bugs, feedbacks from UAT, Pre-Production and Production can record as backlog items and let sprint planning decide when to work on feedbacks
+

@@ -298,4 +298,91 @@ gitGraph
 
 ### Notes
 
-* The pipeline must only generate the Git tag after the production deployment is entirely successful.
+* The pipeline must only generate the Git tag after the production deployment is entirely successful
+
+<br />
+<br />
+
+## 6. Production Emergency Hotfix Workflow
+
+### Branching Flow
+Production Tag `prod-v1.4.0` $\rightarrow$ Create temporary `hotfix/1` branch $\rightarrow$ Deploy via `HBPP Pipeline` $\rightarrow$ Generate incremental Production Tag `prod-v1.4.1` $\rightarrow$ Merge `hotfix/1` back to `main` and `release/v1.4`
+
+<br />
+
+```mermaid
+
+gitGraph
+    commit id:"init"
+
+    %% --- SETUP BASELINE ---
+    commit id:"feature A"
+    branch release/v1.4
+    checkout release/v1.4
+    commit id:"baseline release"
+    commit id:"[PROD] live release" tag:"prod-v1.4.0"
+
+    %% Main continues normal development
+    checkout main
+    commit id:"feature B"
+
+    %% --- HOTFIX FLOW ---
+    %% Branching from the prod tag baseline
+    checkout release/v1.4
+    branch hotfix/1
+    checkout hotfix/1
+    commit id:"fix production bug"
+
+    %% --- BACKPORTING ---
+    %% 1. Backport to main via PR
+    checkout main
+    merge hotfix/1 id:"PR: backport to main"
+
+    %% 2. Backport to release via PR
+    checkout release/v1.4
+    merge hotfix/1 id:"PR: backport to release"
+
+```
+
+### Developer Pseudo Flow
+
+<br />
+
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/2727b52a-71e2-474d-aefe-2f60cd4099d9" />
+
+<br />
+
+```bash
+
+# 1. Fetch latest tags and cut a hotfix branch directly from the active production tag
+git fetch --tags
+git checkout -b hotfix/1 prod-v1.4.0
+
+# [Apply critical hotfix code changes and commit them]
+
+# 2. Push the hotfix branch to origin
+git push origin hotfix/1  
+
+# 3. Pushing triggers the HBPP Pipeline, which automatically deploys hotfix/1 to Pre-Production
+# 4. The Dev Crew reviews and manually grants "Approval" inside the Pre-Prod pipeline stage
+# 5. The customer validates the fix in Pre-Prod and issues a passing status
+# 6. The customer provides the final manual "Approval" for the Production stage
+# 7. The HBPP pipeline completes the deployment job to the live Production servers
+
+# 8. Post-deployment, the pipeline automatically generates and pushes the updated patch tag
+git tag prod-v1.4.1
+git push origin prod-v1.4.1
+
+# 9. BACKPORT STEP A: Open a PR to merge the hotfix changes permanently into main
+git checkout main
+git pull origin main
+git merge hotfix/1
+git push origin main
+
+# 10. BACKPORT STEP B: Open a PR to merge the hotfix changes back into the active release branch
+git checkout release/v1.4
+git pull origin release/v1.4
+git merge hotfix/1
+git push origin release/v1.4
+
+```

@@ -9,7 +9,9 @@
 | **HBPP** | Hotfix Branch $\rightarrow$ Pre-prod $\rightarrow$ Production | GitHub Action workflow that deploys hotfix branches to Pre-Prod and Prod, safely bypassing SIT and UAT. |
 | **DoD** | Definition of Done | The criteria that must be met before a backlog item is considered complete. |
 
----
+
+***
+
 
 ## Core Characteristics & Strategy
 
@@ -33,8 +35,10 @@
 * `release/v*.*` (Stable deployment tracks)
 
 ---
+<br />
 
-## Release Flow Scenario
+# Release Flow Scenario
+
 
 ## 1. New Feature Workflow
 
@@ -85,3 +89,126 @@ Engineering Notes:
 * Pull Requests (PRs) should always reference their corresponding issue number (Base: main ← Compare: feat/1).
 * The MBS Pipeline automatically triggers a continuous deployment to SIT on every push to main to catch integration or build failures early.
 * Best Practice: Ensure automated API and UI testing suites run inside the pipeline to guard against regressions.
+
+<br />
+
+## 2. UAT Release Workflow
+
+### Branching Flow 
+
+`main` $\rightarrow$ Create `release/v1.4` branch
+
+```mermaid
+			
+ gitGraph
+  commit id: "A (main)"
+  branch release/1.4
+  checkout release/1.4
+  commit id: "A"
+			
+```
+
+### Developer Pseudo Flow
+
+```bash
+
+# 1. Ensure your local main branch matches remote tracking
+git checkout main
+git pull origin main
+
+# 2. Cut the release branch from main
+git checkout -b release/v1.4
+
+# 3. Push the release branch upstream to trigger UAT deployment
+git push -u origin release/v1.4
+
+```
+
+
+### When
+
+<b>Release Thursday - Every Thursday at 2:00 PM. <b/>
+
+### How Execution Handled:
+  1. The DevOps Lead broadcasts a main branch freeze to the team.
+  2. `main` remains frozen (verbally/chat announced, 1–2 hours maximum). No feature branch PR merges are permitted during this window.
+  3. Cut the new release/v1.4 branch directly from the frozen main baseline.
+  4. The RBUPP Pipeline detects the new branch and automatically deploys it to the UAT environment.
+  5. Run automated and manual smoke tests to validate the UAT deployment state.
+  6. Once the UAT deployment is verified as successful, the DevOps Lead officially declares main open for feature merges again.
+
+<br />
+<br />
+
+## 3. UAT / Pre-Production Bug Fix Workflow
+
+### Branching Flow
+
+`main` $\rightarrow$ Create `bugfix/1` $\rightarrow$ Merge to `main` $\rightarrow$ `Cherry-pick commit hash` $\rightarrow$ Apply to `release/v1.4`
+
+```mermaid
+
+gitGraph
+    commit id:"init"
+
+    %% --- Main (SIT lane) ---
+    commit id:"feature A"
+    commit id:"feature B"
+    commit id:"[SIT] baseline deploy"
+
+    %% --- Release branch (UAT / PROD lane) ---
+    branch release/v1.4
+    checkout release/v1.4
+    commit id:"release baseline"
+    commit id:"[UAT] baseline deploy"
+
+    %% --- BUGFIX FLOW ---
+    checkout main
+    branch bugfix/1
+    checkout bugfix/1
+    commit id:"fix bug"
+
+    %% Merge PR into main
+    checkout main
+    merge bugfix/1 id:"merge abc1234"
+    commit id:"[SIT] deploy fix"
+
+    %% Cherry-pick into release
+    checkout release/v1.4
+    commit id:"cherry-pick abc1234"
+    commit id:"[UAT] validate fix"
+
+```
+
+### Developer Pseudo Flow
+
+```bash
+
+# 1. Download tracking info for all branches from the remote repository
+git fetch origin
+
+# 2. Branch from main to isolate and fix the bug
+git checkout main
+git checkout -b bugfix/1
+
+# [Make code changes and commit your fix]
+
+# 3. Open a PR to merge bugfix/1 into main
+git checkout main
+git merge bugfix/1
+git push origin main
+
+# 4. The MBS pipeline automatically deploys this fix to SIT for baseline validation
+
+# 5. Extract the specific merge commit hash from main for cherry-picking
+git log -1
+
+# 6. Switch to the release branch and cherry-pick the fix
+git checkout release/v1.4
+git cherry-pick <insert-commit-hash-abc1234>
+git push origin release/v1.4
+
+# 7. The RBUPP Pipeline deploys the updated release branch straight to UAT
+# 8. Verify and sign off on the bug fix inside the UAT environment
+
+```

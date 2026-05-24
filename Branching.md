@@ -303,7 +303,7 @@ gitGraph
 <br />
 <br />
 
-## 6. Production Emergency Hotfix Workflow
+## 7. Production Emergency Hotfix Workflow
 
 ### Branching Flow
 Production Tag `prod-v1.4.0` $\rightarrow$ Create temporary `hotfix/1` branch $\rightarrow$ Deploy via `HBPP Pipeline` $\rightarrow$ Generate incremental Production Tag `prod-v1.4.1` $\rightarrow$ Merge `hotfix/1` back to `main` and `release/v1.4`

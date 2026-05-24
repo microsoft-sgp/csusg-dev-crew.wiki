@@ -117,6 +117,13 @@ git push origin --delete feat/1   # Delete from remote repository
 
 ### Developer Pseudo Flow
 
+<br />
+
+<img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/d03deb01-46a1-4b89-9f44-5c32ca3b95ac" />
+
+
+<br />
+
 ```bash
 
 # 1. Ensure your local main branch matches remote tracking
@@ -133,13 +140,13 @@ git push -u origin release/v1.4
 
 ### When
 
-<b>Release Thursday - Every Thursday at 2:00 PM. <b/>
+<b>Release Thursday</b> - Every Thursday at 2:00 PM
 
 ### How
   1. The DevOps Lead broadcasts a main branch freeze to the team.
   2. `main` remains frozen (verbally/chat announced, 1–2 hours maximum). No feature branch PR merges are permitted during this window.
   3. Cut the new release/v1.4 branch directly from the frozen main baseline.
-  4. The RBUPP Pipeline detects the new branch and automatically deploys it to the UAT environment.
+  4. The <b>RBUPP Pipeline</b> detects the new branch and automatically deploys it to the UAT environment.
   5. Run automated and manual smoke tests to validate the UAT deployment state.
   6. Once the UAT deployment is verified as successful, the DevOps Lead officially declares main open for feature merges again.
 

@@ -39,6 +39,12 @@
 
 # Release Flow Scenario
 
+<br />
+
+<img width="1569" height="791" alt="image" src="https://github.com/user-attachments/assets/e639a801-a334-4b0a-abae-a6e64a0451fa" />
+
+<br />
+<br />
 
 ## 1. New Feature Workflow
 

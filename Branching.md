@@ -61,8 +61,11 @@ gitGraph
     merge feat/2
 ```
 
+<br />
+
 <img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/1a287de7-b219-4282-9676-04caeb9b955f" />
 
+<br />
 
 ### Developer Pseudo Flow 
 ```bash
@@ -127,7 +130,6 @@ git push -u origin release/v1.4
 
 ```
 
-
 ### When
 
 <b>Release Thursday - Every Thursday at 2:00 PM. <b/>
@@ -149,8 +151,11 @@ git push -u origin release/v1.4
 
 `main` $\rightarrow$ Create `bugfix/1` $\rightarrow$ Merge to `main` $\rightarrow$ `Cherry-pick commit hash` $\rightarrow$ Apply to `release/v1.4`
 
+<br />
+
 <img width="1408" height="768" alt="image" src="https://github.com/user-attachments/assets/15ce4050-c3bc-42af-b623-b4f43f6d2bc7" />
 
+<br />
 
 ```mermaid
 

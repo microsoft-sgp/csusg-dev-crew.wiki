@@ -1,8 +1,8 @@
 # GitLab Flow with Release Branches
 
-## Acronyms & Definitions
+## Acronyms
 
-| Acronym | Definition / Workflow Name | Description |
+| Acronym | Definition | Description |
 | :--- | :--- | :--- |
 | **MBS** | Main Branch to SIT | GitHub Action workflow that deploys the `main` branch continuously to the SIT environment. |
 | **RBUPP** | Release Branch $\rightarrow$ UAT $\rightarrow$ Pre-prod $\rightarrow$ Production | GitHub Action workflow that manages the progressive deployment of a release branch across environments. |
@@ -235,7 +235,7 @@ git push origin release/v1.4
 
 non-critical UAT bugs, feedbacks from UAT, Pre-Production and Production can record as backlog items and let sprint planning decide when to work on feedbacks
 
-
+<br />
 <br />
 
 ## 5. Pre-Production Release Workflow
@@ -253,6 +253,9 @@ Reuses same existing release/v1.4 branch
 ### Notes
 
 If a bug is found during Pre-Production testing, follow the exact same UAT Bug Fix cherry-pick procedure outlined in Section 3, followed by a manual approval step to redeploy to Pre-Production
+
+<br />
+<br />
 
 ## 6. Production Release Workflow
 

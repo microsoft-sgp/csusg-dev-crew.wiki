@@ -1,7 +1,9 @@
 
 # GitHub Actions Pipeline
 
-Proposed 3 workflows to support the branching strategy.
+<br />
+
+Proposed 3 GitHub Action workflows to support continuous delivery with our [branching strategy](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Branching).
 
 <br />
 

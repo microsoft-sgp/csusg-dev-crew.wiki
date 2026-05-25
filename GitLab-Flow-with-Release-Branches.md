@@ -17,11 +17,15 @@ See proposed [3 DevOps pipelines](https://github.com/microsoft-sgp/csusg-dev-cre
 
 ## Core Characteristics & Strategy
 
-* **Version Management:** In standard GitLab flow, a release branch tracks a minor version series (e.g., `release/v1.4` handles versions `1.4.0`, `1.4.1`, `1.4.2`, etc.). Patch increments are managed via **Git tags**, not by creating new branches.
-* **Branch Lifespan:** A release branch is long-lived for the duration of that version's lifecycle and accumulates fixes over time.
-* **Upstream First Philosophy:** GitLab heavily advocates fixing bugs upstream first. Both approaches below are valid depending on the scenario:
-    * **Upstream First (`main` $\rightarrow$ Release):** *Default Approach.* Use this if the bug exists in both `main` and the release branch, provided the code hasn't diverged enough to cause massive merge conflicts.
-    * **Release First (Release $\rightarrow$ `main`):** *Exception Approach.* Use this only if the bug is strictly isolated to the release branch (e.g., integration quirks unique to that release package) or if `main` has undergone major architectural changes that prevent clean cherry-picking. Fix it where it's broken first, then manually adapt it to `main`.
+* **Version Management:** A release branch usually tracks a minor version line (for example, `release/v1.4` covers `1.4.0`, `1.4.1`, `1.4.2`).
+* Patch versions are tracked using **Git tags**, not new branches.
+
+* **Branch Lifespan:** Release branches are long-lived and continue receiving fixes throughout that release version’s lifecycle.
+
+* **Upstream-First Philosophy:** GitLab generally recommends fixing bugs upstream first. The approach depends on where the bug exists:
+  * **Upstream First (`main` → Release):** *Preferred approach.* Fix the bug in `main` first, then merge or cherry-pick it into the release branch if both branches share the issue.
+  * **Release First (Release → `main`):** *Exception approach.* Use this when the bug only exists in the release branch, or when `main` has changed too much for a clean merge. Fix it in the release branch first, then manually apply it to `main`.
+
 
 ### Supported Scenarios
 * Orchestrates 4 distinct environments: **SIT, UAT, Pre-Production, and Production**.

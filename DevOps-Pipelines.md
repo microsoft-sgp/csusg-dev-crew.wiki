@@ -4,15 +4,15 @@
 <br />
 
 * Proposed 3 GitHub Action workflows to support continuous delivery with our [branching strategy](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Branching).
-* GitHub and Azure Environments
 
 
-| Azure / GitHub Environment | Git Branch | Approval Required | Description |
-|---|---|---|---|
-| SIT | `main` | No | Continuous integration environment where feature branches are merged and validated through automated build, unit testing, and integration testing before release preparation. |
-| UAT | `release/1.4` | Yes | User Acceptance Testing environment used for business validation and sign-off of the scoped release version before promotion to higher environments. |
-| Pre-Production | `release/1.4` | Yes | Production-like staging environment used for final regression testing, deployment verification, and operational readiness checks before go-live. |
-| Production | `release/1.4` | Yes | Production environment |
+| Azure / GitHub Environment | Git Branch | Workflow Name | Approval Required | Description |
+|---|---|---|---|---|
+| SIT | `main` | MBS - Main Branch to SIT Environment | No | Continuous integration environment where feature branches are merged and validated through automated build, unit testing, and integration testing before release preparation. |
+| UAT | `release/1.4` | RBUPP - Release Branch - UAT, Pre-production, Production | Yes | User Acceptance Testing environment used for business validation and sign-off of the scoped release version before promotion to higher environments. |
+| Pre-Production | `release/1.4` | 1. RBUPP - Release Branch - UAT, Pre-production, Production <br /><br /> 2. Hotfix Branch - Pre-production, Production | Yes | Production-like staging environment used for final regression testing, deployment verification, and operational readiness checks before go-live. |
+| Production | `release/1.4` | 1. RBUPP - Release Branch - UAT, Pre-production, Production <br /><br /> 2. Hotfix Branch - Pre-production, Production | Yes | Production environment |
+
 
 
 <br />

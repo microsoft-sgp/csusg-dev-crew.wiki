@@ -43,7 +43,7 @@ See proposed [3 DevOps pipelines](https://github.com/microsoft-sgp/csusg-dev-cre
 
 <br />
 
-<img width="1569" height="791" alt="image" src="https://github.com/user-attachments/assets/e639a801-a334-4b0a-abae-a6e64a0451fa" />
+<img width="1569" height="791" alt="image" src="https://github.com/user-attachments/assets/b6877277-b09c-4a76-b278-3747aa7aa97e" />
 
 <br />
 <br />

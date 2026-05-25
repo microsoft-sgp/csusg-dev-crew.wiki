@@ -7,5 +7,6 @@
 3. Software Architecture Design
    1. Software Design
    2. Agent Engineering 
-4. Testing & Quality
-5. Observability & Operations
+4. Tech Stack
+5. Testing & Quality
+6. Observability & Operations

@@ -124,14 +124,17 @@ on:
   push:
     branches:
       - 'release/*'
+
 permissions:
   contents: write   # needed for tagging
   id-token: write   # needed for Azure OIDC login
+
 env:
   APP_NAME: my-app
-  ACR_NAME: myacr                       # without .azurecr.io
+  ACR_NAME: myacr                 # without .azurecr.io
   ACR_LOGIN_SERVER: myacr.azurecr.io
   TARGET_PORT: 8080
+
 jobs:
   # -------------------------
   # 1. BUILD ONCE & PUSH IMAGE
@@ -171,14 +174,18 @@ jobs:
         run: |
           docker build -t ${{ steps.image.outputs.image }} .
           docker push ${{ steps.image.outputs.image }}
+
   # -------------------------
-  # 2. DEPLOY TO UAT (AUTO)
+  # 2. DEPLOY TO UAT (Immediate / Auto-cancel)
   # -------------------------
   deploy-uat:
     name: Deploy to UAT
     needs: build
     runs-on: ubuntu-latest
-    environment: uat   # no approval
+    environment: uat
+    concurrency:
+      group: deploy-uat
+      cancel-in-progress: true # Newer feature branches will auto-cancel older runs here
     env:
       RESOURCE_GROUP: rg-uat
       CONTAINER_APP_NAME: my-app-uat
@@ -200,6 +207,75 @@ jobs:
           targetPort: ${{ env.TARGET_PORT }}
           ingress: external
       - name: Smoke Test (UAT)
+        run: echo "Running basic verification tests on UAT..."
+
+  # -------------------------
+  # 3. DEPLOY TO PRE-PRODUCTION (Manual Approval / Queue Lock)
+  # -------------------------
+  deploy-preprod:
+    name: Deploy to Pre-Prod
+    needs: [build, deploy-uat]
+    runs-on: ubuntu-latest
+    environment: pre-production
+    concurrency:
+      group: deploy-pre-prod   # Shared lock namespace with HBPP hotfix workflow
+      cancel-in-progress: false # Safe queuing; hotfixes won't kill pending releases
+    env:
+      RESOURCE_GROUP: rg-preprod
+      CONTAINER_APP_NAME: my-app-preprod
+      CONTAINER_APP_ENV: cae-preprod
+    steps:
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy to Azure Container Apps (Pre-Prod)
+        uses: azure/container-apps-deploy-action@v2
+        with:
+          resourceGroup: ${{ env.RESOURCE_GROUP }}
+          containerAppName: ${{ env.CONTAINER_APP_NAME }}
+          containerAppEnvironment: ${{ env.CONTAINER_APP_ENV }}
+          imageToDeploy: ${{ needs.build.outputs.image }}
+          targetPort: ${{ env.TARGET_PORT }}
+          ingress: external
+      - name: Smoke Test (Pre-Prod)
+        run: echo "Running staging verification tests..."
+
+  # -------------------------
+  # 4. DEPLOY TO PRODUCTION (Manual Approval / Queue Lock)
+  # -------------------------
+  deploy-production:
+    name: Deploy to Production
+    needs: [build, deploy-preprod]
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy-production # Shared lock namespace with HBPP hotfix workflow
+      cancel-in-progress: false # Safe queuing; protects running or approved jobs from destruction
+    env:
+      RESOURCE_GROUP: rg-prod
+      CONTAINER_APP_NAME: my-app-prod
+      CONTAINER_APP_ENV: cae-prod
+    steps:
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy to Azure Container Apps (Production)
+        uses: azure/container-apps-deploy-action@v2
+        with:
+          resourceGroup: ${{ env.RESOURCE_GROUP }}
+          containerAppName: ${{ env.CONTAINER_APP_NAME }}
+          containerAppEnvironment: ${{ env.CONTAINER_APP_ENV }}
+          imageToDeploy: ${{ needs.build.outputs.image }}
+          targetPort: ${{ env.TARGET_PORT }}
+          ingress: external
+      - name: Post-Deployment Tagging
+        run: echo "Production deployment successful."
 ```
 
 <br />
@@ -277,11 +353,59 @@ jobs:
     name: Deploy to Pre-Prod
     needs: build-and-test-hotfix
     runs-on: ubuntu-latest
-    environment: preprod   # approval in GitHub UI
+    environment: pre-production # Matched to target the exact environment used in the release pipeline
+    concurrency:
+      group: deploy-pre-prod    # Shares namespace with main pipeline
+      cancel-in-progress: false # Safe queuing; prevents wiping out concurrent UPP pipeline states
     env:
       RESOURCE_GROUP: rg-preprod
       CONTAINER_APP_NAME: my-app-preprod
       CONTAINER_APP_ENV: cae-preprod
     steps:
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Azure Container Apps (Pre-Prod Hotfix)
+        uses: azure/container-apps-deploy-action@v2
+        with:
+          resourceGroup: ${{ env.RESOURCE_GROUP }}
+          containerAppName: ${{ env.CONTAINER_APP_NAME }}
+          containerAppEnvironment: ${{ env.CONTAINER_APP_ENV }}
+          imageToDeploy: ${{ needs.build-and-test-hotfix.outputs.image }}
+          targetPort: ${{ env.TARGET_PORT }}
+          ingress: external
+
+      - name: Smoke Test (Pre-Prod Hotfix)
+        run: echo "Running staging verification tests for hotfix..."
+
+  # -------------------------
+  # 3. DEPLOY TO PRODUCTION (MANUAL APPROVAL)
+  # -------------------------
+  deploy-production:
+    name: Deploy to Production
+    needs: [build-and-test-hotfix, deploy-preprod]
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: deploy-production  # Shares namespace with main pipeline
+      cancel-in-progress: false # Safe queuing; prevents dropping live or approved manual validation queues midway
+    env:
+      RESOURCE_GROUP: rg-prod
+      CONTAINER_APP_NAME: my-app-prod
+      CONTAINER_APP_ENV: cae-prod
+    steps:
+      - name: Azure Login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to Azure Container Apps (Production Hotfix)
+        uses: azure/container-apps-deploy
 
 ```

@@ -1,6 +1,6 @@
 # GitLab Flow with Release Branches
 
-See proposed [3 DevOps pipelines](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/DevOps-Pipelines) that supports our branching strategy
+See proposed [3 DevOps pipelines](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/DevOps-Pipelines) that supports continuous delivery with this branching strategy
 
 ## Acronyms
 

@@ -12,6 +12,7 @@
 | SIT | `main` | No | Continuous integration environment where feature branches are merged and validated through automated build, unit testing, and integration testing before release preparation. |
 | UAT | `release/1.4` | Yes | User Acceptance Testing environment used for business validation and sign-off of the scoped release version before promotion to higher environments. |
 | Pre-Production | `release/1.4` | Yes | Production-like staging environment used for final regression testing, deployment verification, and operational readiness checks before go-live. |
+| Production | `release/1.4` | Yes | Production environment |
 
 
 <br />

@@ -1,11 +1,13 @@
 # GitLab Flow with Release Branches
 
+See proposed [3 DevOps pipelines](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/DevOps-Pipelines) that supports our branching strategy
+
 ## Acronyms
 
 | Acronym | Definition | Description |
 | :--- | :--- | :--- |
 | **MBS** | [Main Branch to SIT](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/DevOps-Pipelines#main-branch-to-sit-environment) | GitHub Action workflow that deploys the `main` branch continuously to the SIT environment. |
-| **RBUPP** | Release Branch $\rightarrow$ UAT $\rightarrow$ Pre-prod $\rightarrow$ Production | GitHub Action workflow that manages the progressive deployment of a release branch across environments. |
+| **RBUPP** | [Release Branch - UAT, Pre-Production, Production](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/DevOps-Pipelines#rbupp---release-branch---uat-pre-production-production) | GitHub Action workflow that manages the progressive deployment of a release branch across environments. |
 | **HBPP** | Hotfix Branch $\rightarrow$ Pre-prod $\rightarrow$ Production | GitHub Action workflow that deploys hotfix branches to Pre-Prod and Prod, safely bypassing SIT and UAT. |
 | **DoD** | Definition of Done | The criteria that must be met before a backlog item is considered complete. |
 

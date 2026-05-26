@@ -30,9 +30,7 @@ Layered Architecture
 <br />
 
 Characteristics
-* Simple CRUD with simple business logic that does not grow complex. 
-* Proof of concept or minimum viable product
-* Infrastructure components like cache, database, storage and more is stable and do not change.
+
 
 Software Architecture
 

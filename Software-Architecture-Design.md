@@ -1,4 +1,46 @@
 
+## Concepts
+* Composite root - wires up the dependency injection container at startup
+
+## Which architecture should I pick?
+
+### Small Projects
+
+<br />
+
+Characteristics
+* Simple CRUD with simple business logic that does not grow complex. 
+* Proof of concept or minimum viable product
+* Infrastructure components like cache, database, storage and more is stable and do not change.
+
+Software Architecture
+
+Layered Architecture  
+
+<br />
+
+### Medium Projects
+
+<br />
+
+Characteristics
+* Simple CRUD with simple business logic that does not grow complex. 
+* Proof of concept or minimum viable product
+* Infrastructure components like cache, database, storage and more is stable and do not change.
+
+Software Architecture
+
+<br />
+
+### Medium-Large Projects
+
+Characteristics
+
+Software Architecture
+
+<br />
+
+## Logging
 
 API layer logs:
 

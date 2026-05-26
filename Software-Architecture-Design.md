@@ -1,8 +1,14 @@
 
+<br />
+
 ## Concepts
 * Composite root - wires up the dependency injection container at startup
 
+<br />
+
 ## Which architecture should I pick?
+
+<br />
 
 ### Small Projects
 

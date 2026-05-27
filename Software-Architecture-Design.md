@@ -7,6 +7,7 @@
 * [Domain Model](https://martinfowler.com/eaaCatalog/domainModel.html) - classes and structs interconnected to model the business domain and incorporates both behavior and data.
 * [Table Data Gateway](http://thierryroussel.free.fr/java/books/martinfowler/www.martinfowler.com/isa/tableDataGateway.html) - An object that acts as a gateway to a database table. One instance handles all the rows in the table.
 * [Row Data Gateway](http://thierryroussel.free.fr/java/books/martinfowler/www.martinfowler.com/isa/rowDataGateway.html) - An object that acts as a gateway to a single record in a data source. There is one instance per row.
+* [Repository Pattern](https://learn.microsoft.com/en-us/aspnet/mvc/overview/older-versions/getting-started-with-ef-5-using-mvc-4/implementing-the-repository-and-unit-of-work-patterns-in-an-asp-net-mvc-application#creating-the-student-repository-class) - creates an abstraction layer between an application's business logic and its data storage. It provides a standardized, collection-like interface to query, add, and remove data, hiding the low-level database implementation details from the rest of the application.
 
 <br />
 
@@ -54,7 +55,7 @@ Backend
  * Data Access Layer
    * Table Data Gateway
    * Row Data Gateway
-   * Repository pattern - 
+   * Repository pattern
 
 
 <br />

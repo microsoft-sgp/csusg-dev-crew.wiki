@@ -1,1 +1,1 @@
-Welcome to the csusg-dev-crew wiki!
+Welcome to the CSU SG Dev Crew's Software Engineering Handbook

@@ -1,7 +1,7 @@
 
 <br />
 
-## Concepts
+## Proposed patterns
 * Composite root - wires up the dependency injection container at startup
 * [Transaction Script](https://java-design-patterns.com/patterns/transaction-script/#programmatic-example-of-transaction-script-pattern-in-java) - Organizes business logic by procedures where each procedure handles a single request from the presentation layer
 * [Domain Model](https://martinfowler.com/eaaCatalog/domainModel.html) - classes and structs interconnected to model the business domain and incorporates both behavior and data.
@@ -60,22 +60,15 @@ Backend
 
 <br />
 
-### Medium-Large Projects
+### Onion Architecture for Medium-Large Projects
 
 <br />
 
 Characteristics
 
 
-Software Architecture
+<img width="2178" height="1314" alt="image" src="https://github.com/user-attachments/assets/f23ff9dd-1e48-472d-a462-414c2c4e2806" />
 
-<br />
-
-### Medium-Large Projects
-
-Characteristics
-
-Software Architecture
 
 <br />
 

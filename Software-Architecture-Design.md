@@ -5,12 +5,14 @@
 * Composite root - wires up the dependency injection container at startup
 * [Transaction Script](https://martinfowler.com/eaaCatalog/transactionScript.html) - Organizes business logic by procedures where each procedure handles a single request from the presentation layer
 * [Domain Model](https://martinfowler.com/eaaCatalog/domainModel.html) - classes and structs interconnected to model the business domain and incorporates both behavior and data.
+* [Table Data Gateway](https://martinfowler.com/eaaCatalog/tableDataGateway.html) - An object that acts as a gateway to a database table. One instance handles all the rows in the table.
 
 <br />
 
 ## Which architecture should I pick?
 
 <br />
+
 ### Summary 
 
 | Scenario                              | Architecture   |
@@ -24,7 +26,7 @@
 
 <br />
 
-### Small-Medium Projects
+### Layered Architecture for Small-Medium Projects
 
 <br />
 
@@ -41,10 +43,17 @@ Characteristics
 #### Layered Architecture
 
 Frontend
- * WebUI, Desktop App, Mobile App, CLI, Foundry Agent Service, more...
+
+Presentation Layer - WebUI, Desktop App, Mobile App, CLI, Foundry Agent Service, more...
 
 Backend
-API
+ * Application (API) Layer
+ * Business Logic (Domain) Layer
+   * Transaction Script pattern
+ * Data Access Layer
+   * Table Data Gateway
+   * Row Data Gateway
+   * Repository pattern - 
 
 
 <br />

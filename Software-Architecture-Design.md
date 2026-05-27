@@ -3,29 +3,53 @@
 
 ## Concepts
 * Composite root - wires up the dependency injection container at startup
+* [Transaction Script](https://martinfowler.com/eaaCatalog/transactionScript.html) - Organizes business logic by procedures where each procedure handles a single request from the presentation layer
+* [Domain Model](https://martinfowler.com/eaaCatalog/domainModel.html) - classes and structs interconnected to model the business domain and incorporates both behavior and data.
 
 <br />
 
 ## Which architecture should I pick?
 
 <br />
+### Summary 
 
-### Small Projects
+| Scenario                              | Architecture   |
+|---------------------------------------|----------------|
+| Small/simple app                      | Layered        |
+| Enterprise system with complex logic  | Onion          |
+| Fast MVP/prototype                    | Layered        |
+| Long-term scalable platform           | Onion          |
+| Mostly CRUD operations                | Layered        |
+
+
+<br />
+
+### Small-Medium Projects
 
 <br />
 
 Characteristics
-* Simple CRUD with simple business logic that does not grow complex. 
-* Proof of concept or minimum viable product
-* Infrastructure components like cache, database, storage and more is stable and do not change.
+* simple business logic that does not grow complex. 
+* You want fast development
+* simple app, API, POC or MVP
+* You are building:
+  * CRUD apps
+  * Internal enterprise systems
+  * Admin portals
+ 
 
-Software Architecture
+#### Layered Architecture
 
-Layered Architecture  
+Frontend
+ * WebUI, Desktop App, Mobile App, CLI, Foundry Agent Service, more...
+
+Backend
+API
+
 
 <br />
 
-### Medium Projects
+### Medium-Large Projects
 
 <br />
 

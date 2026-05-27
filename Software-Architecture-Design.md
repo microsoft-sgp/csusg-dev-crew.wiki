@@ -77,7 +77,7 @@ Characteristics
 > * Systems expected to evolve for years
 
 
-<img width="3178" height="1214" alt="image" src="https://github.com/user-attachments/assets/f23ff9dd-1e48-472d-a462-414c2c4e2806" />
+<img width="3178" height="814" alt="image" src="https://github.com/user-attachments/assets/f23ff9dd-1e48-472d-a462-414c2c4e2806" />
 
 
 <br />

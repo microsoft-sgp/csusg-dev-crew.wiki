@@ -6,7 +6,7 @@
    2. [DevOps Pipelines](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/DevOps-Pipelines)
 3. [Software Architecture Design](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Software-Architecture-Design)
    1. Agent Engineering
-   2. Logging
+   2. [Logging](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Logging)
 4. Tech Stack
 5. Testing & Quality
 6. Observability & Operations

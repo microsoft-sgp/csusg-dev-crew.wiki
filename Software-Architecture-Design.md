@@ -76,6 +76,9 @@ Characteristics
 > * Large AI or logistics platforms
 > * Systems expected to evolve for years
 
+<br />
+
+[Software Architecture.drawio](https://github.com/microsoft-sgp/csusg-dev-crew/blob/main/docs/software-engineering/software-architecture.drawio)
 
 <img width="3178" height="814" alt="image" src="https://github.com/user-attachments/assets/f23ff9dd-1e48-472d-a462-414c2c4e2806" />
 

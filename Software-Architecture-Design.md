@@ -37,9 +37,9 @@ Characteristics
 * You want fast development
 * simple app, API, POC or MVP
 * You are building:
-  * CRUD apps
-  * Internal enterprise systems
-  * Admin portals
+>   * CRUD apps
+>   * Internal enterprise systems
+>   * Admin portals
  
 
 #### Layered Architecture
@@ -65,9 +65,19 @@ Backend
 <br />
 
 Characteristics
+* Complex business logic
+* Need for long-term maintainability
+* Multiple external dependencies (DB, APIs, queues)
+* Requirement for easy testing
+* Need to keep business rules independent from frameworks/technology
+* You are building:
+> * Enterprise systems
+> * Banking/payment systems
+> * Large AI or logistics platforms
+> * Systems expected to evolve for years
 
 
-<img width="2178" height="1314" alt="image" src="https://github.com/user-attachments/assets/f23ff9dd-1e48-472d-a462-414c2c4e2806" />
+<img width="3178" height="1214" alt="image" src="https://github.com/user-attachments/assets/f23ff9dd-1e48-472d-a462-414c2c4e2806" />
 
 
 <br />

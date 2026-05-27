@@ -3,9 +3,10 @@
 
 ## Concepts
 * Composite root - wires up the dependency injection container at startup
-* [Transaction Script](https://martinfowler.com/eaaCatalog/transactionScript.html) - Organizes business logic by procedures where each procedure handles a single request from the presentation layer
+* [Transaction Script](https://java-design-patterns.com/patterns/transaction-script/#programmatic-example-of-transaction-script-pattern-in-java) - Organizes business logic by procedures where each procedure handles a single request from the presentation layer
 * [Domain Model](https://martinfowler.com/eaaCatalog/domainModel.html) - classes and structs interconnected to model the business domain and incorporates both behavior and data.
-* [Table Data Gateway](https://martinfowler.com/eaaCatalog/tableDataGateway.html) - An object that acts as a gateway to a database table. One instance handles all the rows in the table.
+* [Table Data Gateway](http://thierryroussel.free.fr/java/books/martinfowler/www.martinfowler.com/isa/tableDataGateway.html) - An object that acts as a gateway to a database table. One instance handles all the rows in the table.
+* [Row Data Gateway](http://thierryroussel.free.fr/java/books/martinfowler/www.martinfowler.com/isa/rowDataGateway.html) - An object that acts as a gateway to a single record in a data source. There is one instance per row.
 
 <br />
 

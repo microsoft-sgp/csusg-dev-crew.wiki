@@ -2,8 +2,7 @@
 ## Naming Conventions
 
 ### Commit Message
-we follow [semantic commit messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716)
-examples:
+we follow [semantic commit messages](https://gist.github.com/joshbuchea/6f47e86d2510bce28f8e7f42ae84c716), examples:  
 * feat: add shopping cart checkout
 * fix: resolve null pointer in user service
 * refactor: simplify inventory validation

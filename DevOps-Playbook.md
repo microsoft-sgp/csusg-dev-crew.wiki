@@ -12,9 +12,52 @@ examples:
 * chore: upgrade npm dependencies
 
 
-### Branch name
+### Branch name examples
 
-### Issue Title
+* feature/user-login
+* fix/cart-total-bug
+* refactor/payment-service
+* chore/update-dependencies
+* docs/api-setup-guide
+* test/add-auth-tests
+
+### Issue title examples
+
+### Feature Request
+* Add dark mode support
+* Implement user profile page
+* Create order export feature
+* Support multi-language UI
+* Add email notifications
+
+### Bug Report
+* Fix login redirect issue
+* Resolve checkout page crash
+* Fix incorrect order total
+* Button not clickable on mobile
+* API returns 500 error
+
+### Refactoring
+* Fix login redirect issue
+* Resolve checkout page crash
+* Fix incorrect order total
+* Button not clickable on mobile
+* API returns 500 error
+
+### Documentation
+* Update installation guide
+* Add API usage examples
+* Fix README formatting
+* Document environment variables
+
+### DevOps / CICD
+* Add staging deployment pipeline
+* Fix Docker build failure
+* Update GitHub Actions workflow
+* Configure application logging
+
+
+<br />
 
 ### Pull request Title
 

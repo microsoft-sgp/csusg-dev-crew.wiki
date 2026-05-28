@@ -65,8 +65,6 @@ we follow [semantic commit messages](https://gist.github.com/joshbuchea/6f47e86d
    * Configure application logging
 
 
-<br />
-
 ### Pull request Title
 
 format: [Action] [what changed]

@@ -1,4 +1,4 @@
-1. Agile Delivery
+1. [Agile Delivery] (https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Agile-Delivery)
   1. Product Requirement Template
   2. Documenting Product Requirements
 2. [DevOps](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/DevOps-Playbook)

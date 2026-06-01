@@ -2,8 +2,6 @@
 
 How the CSU SG Dev Crew plans, tracks, and delivers work. This page defines the collaboration model between Business Analysts (BAs) and Developers, and how we use GitHub as the single source of truth for requirements and delivery tracking.
 
-> **Related pages:** [[Product Requirement Template]] · [[Documenting Product Requirements]] · [[DevOps]]
-
 ---
 
 ## Purpose

@@ -59,9 +59,9 @@ T-shirt sizes are for **coarse forecasting and prioritization only** — once a 
 
 For agent / AI engagements, it helps to estimate against two parallel tracks. Treat this as a **starting checklist**, not a mandatory structure:
 
-### Agent Chassis (platform & enablement)
+### Agent Harness (platform & enablement)
 
-Foundational capabilities that make the agent runnable, secure, and operable. Typical line items:
+Foundational capabilities:
 
 - Authentication (e.g. Entra ID)
 - Authorization (role-based access)

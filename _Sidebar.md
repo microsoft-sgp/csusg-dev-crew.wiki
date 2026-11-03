@@ -1,3 +1,13 @@
+- [Software Architecture Design](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Software-Architecture-Design)
+   - [Logging](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Logging)
+- Agent Engineering
+   - [Guardrails](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Guardrails)
+- Tech Stack
+- Testing & Quality
+  - Automated Function Testing with PlayWright
+  - Load testing with Azure Load Testing
+  - Chaos Engineering with Azure Chaos Studio
+- Observability & Operations
 - [Agile Delivery](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Agile-Delivery)
    - Product Requirement Template
    - Documenting Product Requirements
@@ -5,10 +15,3 @@
 - [DevOps](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/DevOps-Playbook)
    - [Gitlab Flow with Release Branches](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/GitLab-Flow-with-Release-Branches)
    - [DevOps Pipelines](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/DevOps-Pipelines)
-- [Software Architecture Design](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Software-Architecture-Design)
-   - [Logging](https://github.com/microsoft-sgp/csusg-dev-crew/wiki/Logging)
-- Agent Engineering
-   - Guardrails
-- Tech Stack
-- Testing & Quality
-- Observability & Operations

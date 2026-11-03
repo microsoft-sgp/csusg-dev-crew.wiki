@@ -110,8 +110,6 @@ Records what the agent and the other guardrails do, so that you can debug, audit
 
 ## 8. Miscellaneous
 
-Guardrails that do not fit into the categories above.
-
 | Guardrail | What it does | Example | Simple solution |
 |---|---|---|---|
 | Memory write and retention | Controls what the agent stores and how long it keeps it | Do not store card numbers, delete personal data after 90 days, check memory before it is saved | Run the sensitive data scan before each write. Save each item with `user_id`, `source` and `expires_at`. Delete expired items with a scheduled job. |

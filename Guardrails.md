@@ -6,7 +6,7 @@
 
 ---
 
-# Part 1 — Guardrails (the mechanisms)
+# Part 1 — Guardrails
 
 Each guardrail applies one or more policies. See [Part 2](#part-2--policies-the-rules).
 
